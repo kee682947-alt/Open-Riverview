@@ -5,45 +5,124 @@
 }
 
 body {
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background: #0b0b0f;
-    color: #ffffff;
+    padding: 24px;
+
+    background: #0d0d0d;
+    color: #f5f5f5;
 
     font-family: Arial, Helvetica, sans-serif;
+
+    overflow: hidden;
 }
 
+/* Subtle background glow */
+body::before {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    background: #ffffff;
+    opacity: 0.04;
+
+    border-radius: 50%;
+    filter: blur(100px);
+
+    top: 10%;
+    left: 15%;
+}
+
+/* Main title */
 h2 {
-    font-size: clamp(3rem, 8vw, 7rem);
+    position: relative;
+
+    font-size: clamp(2.5rem, 8vw, 7rem);
     font-weight: 800;
-    letter-spacing: -4px;
+
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+
     text-align: center;
 
-    line-height: 1;
+    max-width: 100%;
 
-    background: linear-gradient(
-        135deg,
-        #ffffff,
-        #a8a8a8
-    );
+    padding: 25px 35px;
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
 
-    animation: fadeUp 0.8s ease-out;
+    background: rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px rgba(255, 255, 255, 0.08);
+
+    animation: appear 0.8s cubic-bezier(.2,.8,.2,1);
 }
 
-@keyframes fadeUp {
+/* Small shine */
+h2::after {
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+    height: 3px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    bottom: -14px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    opacity: 0.7;
+}
+
+/* Animation */
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(30px) scale(0.96);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 📱 Mobile */
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px;
+    }
+
+    h2 {
+        width: 100%;
+
+        font-size: clamp(2.3rem, 13vw, 4rem);
+
+        padding: 28px 18px;
+
+        border-radius: 16px;
+
+        letter-spacing: -0.07em;
+    }
+
+    body::before {
+        width: 220px;
+        height: 220px;
     }
 }
